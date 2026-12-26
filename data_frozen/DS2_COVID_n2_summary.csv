@@ -1,0 +1,4 @@
+method,rho_mean,rho_std,rmse_mean,rmse_std,sign_concordance_mean,sign_concordance_std
+MIST,0.5312,0.0913,0.6723,0.0431,0.7766,0.0497
+NB-Wald,0.7207,0.119,0.3568,0.079,0.7899,0.0719
+Shrink-to-Zero,0.5616,0.102,0.5125,0.0143,0.7899,0.0719

@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+title: "MIST: alignment-guided prior transfer for effect-size estimation in ultra-low-replicate RNA-seq"
+type: software
+version: 1.0.1
+message: "If you use this release, please cite the accompanying BIB manuscript."
+authors:
+  - name: "MIST Development Team"
+license: "MIT"

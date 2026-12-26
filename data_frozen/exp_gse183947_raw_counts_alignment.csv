@@ -1,0 +1,2 @@
+alignment,n_common_genes,n_tumor_gse,n_normal_gse,n_tumor_tcga,n_normal_tcga,nb_dispersion,delta_rho_mist_vs_nb,delta_rho_mist_vs_stz,n_positive_vs_nb,n_positive_vs_stz,wilcoxon_p_vs_nb,wilcoxon_p_vs_stz
+0.2885846528477084,25950,5,5,1135,114,0.1,0.003264358395423417,0.01938727310203432,11,15,0.37017788534265617,0.0010167606758369801

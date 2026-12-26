@@ -1,0 +1,6 @@
+dataset,n_train,n_test,threshold,accuracy,precision,recall,f1,auc
+GSE152418,110,4,0.07,1.0,1.0,1.0,1.0,
+NonGaussian,96,18,0.07,1.0,1.0,1.0,1.0,
+SEQC,110,4,0.07,1.0,1.0,1.0,1.0,
+StressTest,106,8,0.07,0.75,1.0,0.75,0.8571428571428571,
+TCGA,34,80,0.05,1.0,0.0,0.0,0.0,

@@ -1,0 +1,10 @@
+Supplementary Table 4. Baseline fairness parameter settings,,,,,,
+method,normalization,dispersion,shrinkage,prior,version,params
+DESeq2_Wald,median ratio,parametric (Cox-Reid),none,none,1.42.1,default; test='Wald'
+DESeq2_apeglm,median ratio,parametric (Cox-Reid),apeglm,Cauchy (data-driven),1.24.0,coef=2; type='apeglm'
+DESeq2_ashr,median ratio,parametric (Cox-Reid),ashr,adaptive (empirical),2.2.63,coef=2; type='ashr'
+DESeq2_normal,median ratio,parametric (Cox-Reid),normal,Normal (data-driven),1.42.1,coef=2; type='normal'
+edgeR_exactTest,TMM,Cox-Reid (trended),none,none,4.0.16,robust=FALSE (df<5)
+edgeR_QLF,TMM,Cox-Reid (genewise),quasi-likelihood,none,4.0.16,robust=FALSE (df<5)
+limma_voom,TMM (voom weights),eBayes moderated,eBayes,data-driven (squeezeVar),3.58.1,default
+limma_trend,CPM + trend,eBayes moderated,eBayes,data-driven (squeezeVar),3.58.1,trend=TRUE

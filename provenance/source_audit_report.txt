@@ -1,0 +1,61 @@
+MIST/BIB source audit
+Generated from files present at audit time.
+
+[SEQC saved RDS]
+path=G:\小样本算法 MIST\MIST-Project\Results\fair_benchmark\r10_optimization_results.rds
+exists=True size=4779507
+Prior Python inspection: all_results has 26,500 rows = 10 split IDs x 2,650 features; each split has 2,150 is_ercc=True and 500 other rows; split IDs 1..10.
+
+[SEQC pipeline files]
+G:\小样本算法 MIST\MIST-Project\Benchmark\seqc_pipeline\config.yaml: exists=True sha256=4d7e2dab9d69c9e667f5e9fadba3f9d442537ccc9436259e4f1e9788c40c4890
+  n_designs_per_comparison: n_designs_per_comparison: 500    # 500 subsampled designs
+  500: n_designs_per_comparison: 500    # 500 subsampled designs
+G:\小样本算法 MIST\MIST-Project\Benchmark\seqc_pipeline\Snakefile: exists=True sha256=f19811c0a1add5808a3d05857b873e1bf0aaf2c4c7bc1da785e411ea0808681a
+  n_designs_per_comparison: N_DESIGNS = config["subsample"]["n_designs_per_comparison"]
+  500: 4. Generate 500x 2-vs-2 subsampled experimental designs | # Step 4: Generate 2-vs-2 subsampled experimental designs (500x per pair)
+G:\小样本算法 MIST\MIST-Project\Benchmark\seqc_pipeline\scripts\generate_subsample_designs.py: exists=True sha256=d1123d348fadc19bef5031beae931b92951494086997f5546e5a788eda4776dc
+  500: repeated 500 times per comparison for stable FDR estimation.
+G:\小样本算法 MIST\MIST-Project\Scripts\run_seqc_final.py: exists=True sha256=2f48b8a23093a0a613957f173ab7e2e773f8611df751851982b87f574ee9d11f
+  200: SEQC/MAQC-III GSE47792 ERCC FDR Analysis - 200 Trials with 95% CI | Expands the original 50-trial analysis to 200 trials. | N_TRIALS = 200 | "Expanded to 200 Trials with 95% Confidence Intervals", | print("SEQC/MAQC-III GSE47792 ERCC FDR Analysis (200 Trials)")
+  N_NON_ERCC: N_NON_ERCC = 3000 | sel_non = list(np.random.choice(non_ercc_ids, min(N_NON_ERCC, len(non_ercc_ids)), replace=False))
+
+[SEQC raw archive]
+path=G:\小样本算法 MIST\原始数据\GSE47792_RAW.tar exists=True size=2534871040
+tar_members=981
+site1_member_count=16
+site1_members=GSM1165036_S253982510004_2Mmdblp_100_20bit_G_SLOT01_S01_GE1_1010_Sep10.txt.gz,GSM1165037_S253982510005_2Mmdblp_100_20bit_G_SLOT02_S01_GE1_1010_Sep10.txt.gz,GSM1165038_S253982510012_2Mmdblp_100_20bit_G_SLOT01_S01_GE1_1010_Sep10.txt.gz,GSM1165039_S253982510013_2Mmdblp_100_20bit_G_SLOT02_S01_GE1_1010_Sep10.txt.gz,GSM1165040_S253982510006_2Mmdblp_100_20bit_G_SLOT03_S01_GE1_1010_Sep10.txt.gz,GSM1165041_S253982510007_2Mmdblp_100_20bit_G_SLOT04_S01_GE1_1010_Sep10.txt.gz,GSM1165042_S253982510014_2Mmdblp_100_20bit_G_SLOT03_S01_GE1_1010_Sep10.txt.gz,GSM1165043_S253982510015_2Mmdblp_100_20bit_G_SLOT04_S01_GE1_1010_Sep10.txt.gz,GSM1165044_S253982510008_2Mmdblp_100_20bit_G_SLOT05_S01_GE1_1010_Sep10.txt.gz,GSM1165045_S253982510009_2Mmdblp_100_20bit_G_SLOT06_S01_GE1_1010_Sep10.txt.gz,GSM1165046_S253982510016_2Mmdblp_100_20bit_G_SLOT05_S01_GE1_1010_Sep10.txt.gz,GSM1165047_S253982510017_2Mmdblp_100_20bit_G_SLOT06_S01_GE1_1010_Sep10.txt.gz,GSM1165048_S253982510010_2Mmdblp_100_20bit_G_SLOT07_S01_GE1_1010_Sep10.txt.gz,GSM1165049_S253982510011_2Mmdblp_100_20bit_G_SLOT08_S01_GE1_1010_Sep10.txt.gz,GSM1165050_S253982510018_2Mmdblp_100_20bit_G_SLOT07_S01_GE1_1010_Sep10.txt.gz,GSM1165051_S253982510019_2Mmdblp_100_20bit_G_SLOT08_S01_GE1_1010_Sep10.txt.gz
+parsed_member=GSM1165036_S253982510004_2Mmdblp_100_20bit_G_SLOT01_S01_GE1_1010_Sep10.txt.gz
+parseable_data_rows=974016
+unique_feature_keys_last_occurrence=967963
+ERCC_rows_seen=2858; unique_ERCC_keys=2150
+Interpretation: 2,150 in the RDS is the number of unique ERCC-labelled feature keys retained per split, not evidence by itself of 2,150 biological spike-in molecules or of the 92-spike-in design.
+
+[GSE183947]
+G:\小样本算法 MIST\MIST-Project\Data\GSE183947\srr_sample_mapping_fixed.csv: exists=True
+G:\小样本算法 MIST\MIST-Project\Data\GSE183947\srr_accessions.txt: exists=True
+G:\小样本算法 MIST\MIST-Project\Data\GSE183947\gsm_srr_mapping.csv: exists=True
+G:\小样本算法 MIST\MIST-Project\Data\GSE183947\raw_counts: exists=True
+fixed_mapping_rows=60
+fixed_mapping_columns=srr,library_name,sample_name,library_layout,spots,bases,size_mb,type,rep
+type_counts={'tumor': 30, 'normal': 30}
+raw_count_files=10
+raw_count_basenames=SRR15852393_counts.csv,SRR15852419_counts.csv,SRR15852420_counts.csv,SRR15852421_counts.csv,SRR15852422_counts.csv,SRR15852448_counts.csv,SRR15852449_counts.csv,SRR15852450_counts.csv,SRR15852451_counts.csv,SRR15852452_counts.csv
+
+[TCGA BRCA]
+G:\小样本算法 MIST\MIST-Project\Data\tcga_BRCA_sample_types.csv: exists=True size=60348
+G:\小样本算法 MIST\MIST-Project\Data\tcga_BRCA_tumor_ids.txt: exists=True size=0
+G:\小样本算法 MIST\MIST-Project\Data\tcga_BRCA_normal_ids.txt: exists=True size=0
+G:\小样本算法 MIST\MIST-Project\Data\TCGA_BRCA_MD_merged.csv: exists=True size=188508
+G:\小样本算法 MIST\原始数据\tcga.gene_sums.BRCA.G026.gz: exists=True size=130750789
+G:\小样本算法 MIST\MIST-Project\Results\fair_benchmark\exp_real_external_brca.csv: exists=True size=4687
+TCGA sample-type table rows=1256
+TCGA tumor/normal ID text files are empty; sample labels are carried by tcga_BRCA_sample_types.csv and TCGA_BRCA_MD_merged.csv.
+The saved exp_real_external_brca.csv contains trial-level results but no train/test sample-ID manifest; exact 80/20 held-out membership is therefore not reconstructable from current files.
+
+[R implementation versus manuscript formula]
+R mist.R computes w = 1 / pmax(se_log2fc, 1e-3)^2 but does not pass w to cor(); alignment is ordinary Spearman correlation.
+R alpha = 0.9 when alignment_score > 0.7, otherwise 0.5.
+R d_g = abs(log2fc_raw - mu_prior) / sqrt(se_log2fc^2 + var_prior).
+R weight = alpha * min(1, (tau / max(d_g, 1e-6))^p); estimate = (1-weight)*raw + weight*prior.
+The manuscript formula additionally contains the precision factor se^2/(se^2 + var_prior) in the weight; that factor is absent from the R implementation, so the two are not equivalent.
+R posterior variance = (1-weight)*se^2 + weight*var_prior, not the fixed-weight independence form (1-weight)^2*se^2 + weight^2*var_prior.

@@ -1,0 +1,6 @@
+held_out,threshold,n,tn,fp,fn,tp,auc,status
+TCGA,,80,,,,,,not estimable: training set contains only beneficial cases
+SEQC,0.05,4,0.0,0.0,0.0,4.0,,
+GSE152418,0.05,4,0.0,0.0,0.0,4.0,,
+StressTest,0.05,8,0.0,0.0,2.0,6.0,,
+NonGaussian,0.05,18,0.0,0.0,0.0,18.0,,
