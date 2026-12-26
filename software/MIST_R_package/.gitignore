@@ -1,0 +1,26 @@
+# R package build artifacts
+src/*.o
+src/*.dll
+src/*.so
+src/*.dylib
+src/symbols.rds
+
+# R CMD build/check artifacts
+*.tar.gz
+*.Rcheck/
+.MIST.Rcheck/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# R
+.Rhistory
+.RData
+.Ruserdata

@@ -1,0 +1,94 @@
+---
+title: "MIST: prior-aware effect size estimation for ultra-low-replicate RNA-seq"
+author: "MIST Development Team"
+date: "`r Sys.Date()`"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{MIST-quickstart}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>",
+  fig.width = 6, fig.height = 4
+)
+```
+
+## Introduction
+
+MIST is a prior-aware effect size estimator for ultra-low-replicate
+RNA-seq experiments.  It is designed for the regime in which the
+sample size $n$ is too small for stable variance estimation and an
+external expression-atlas prior is available.
+
+The package implements a four-stage workflow:
+
+1. Compute NB-Wald log fold change (logFC) estimates and standard errors.
+2. Load pre-computed atlas prior parameters and assess prior-target
+   alignment via a Spearman correlation.
+3. Shrink logFC estimates toward the prior with automatic per-gene
+   down-weighting.
+4. Output shrunk estimates with the alignment score as a usage
+   guideline.
+
+## Quick start
+
+```{r quickstart}
+library(MIST)
+
+set.seed(42)
+counts <- matrix(rpois(4000, lambda = 50), nrow = 1000)
+design <- c(0L, 0L, 1L, 1L)
+gene_ids <- paste0("Gene_", seq_len(1000))
+
+res <- mist(counts, design, gene_names = gene_ids)
+res
+```
+
+The returned object is a `data.frame` of class `MISTResults`.
+
+## Including an external prior
+
+The `prior` argument must be a `data.frame` with columns
+`gene`, `mu_prior` and `var_prior`.  The function
+`load_atlas_csv()` provides a convenient CSV reader.
+
+```{r prior}
+tmp <- tempfile(fileext = ".csv")
+write.csv(
+    data.frame(
+        gene      = gene_ids,
+        mu_prior  = rnorm(1000, sd = 0.5),
+        var_prior = runif(1000, 0.5, 2)
+    ),
+    tmp, row.names = FALSE
+)
+
+atlas <- load_atlas_csv(tmp)
+res   <- mist(counts, design, prior = atlas, gene_names = gene_ids)
+attr(res, "alignment_score")
+```
+
+## Visualisation
+
+```{r plot}
+plot(res)
+```
+
+## Method overview
+
+For a full description of the method, see the accompanying manuscript.
+The key references are:
+
+* Higham (2008) "Computing the nearest symmetric positive semidefinite matrix".
+* Álvarez-Esteban et al. (2016) "A fixed-point approach to barycenters in Wasserstein space".
+* Love, Huber & Anders (2014) "Moderated estimation of fold change and dispersion for RNA-seq data with DESeq2".
+
+## Session info
+
+```{r sessioninfo}
+sessionInfo()
+```

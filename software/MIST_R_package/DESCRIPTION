@@ -1,0 +1,40 @@
+Package: MIST
+Type: Package
+Title: Prior-Aware Effect Size Estimation for Ultra-Low-Replicate RNA-seq
+Version: 1.0.0
+Authors@R: c(
+    person("MIST", "Development Team",
+           email = "mist-dev@example.com",
+           role = c("aut", "cre")))
+Author: MIST Development Team [aut, cre]
+Maintainer: MIST Development Team <mist-dev@example.com>
+Description: Implements MIST, a framework for ultra-low-replicate RNA-seq
+    differential expression analysis that combines informative-prior
+    shrinkage with a prior quality assessment step. The framework fuses
+    Negative Binomial (NB) maximum-likelihood estimates from the data with
+    a pre-computed external expression atlas prior via a Wasserstein-2
+    barycenter of the corresponding Gaussian approximations to (log fold
+    change, log dispersion). An alignment score between the prior and the
+    pilot data indicates whether prior-informed shrinkage is likely to
+    improve effect-size estimates. The package provides a high-level
+    'mist()' function with a DESeq2-compatible results table, an
+    alignment-score utility 'alignment_score()', and the underlying C++
+    kernels for fast batch fitting.
+License: MIT + file LICENSE
+Encoding: UTF-8
+Depends: R (>= 4.0.0)
+Imports:
+    Rcpp (>= 1.0.10),
+    stats,
+    methods
+LinkingTo:
+    Rcpp,
+    RcppArmadillo (>= 0.11.0)
+Suggests:
+    testthat (>= 3.0.0),
+    knitr,
+    rmarkdown,
+    arrow
+VignetteBuilder: knitr
+RoxygenNote: 7.3.1
+SystemRequirements: C++17
